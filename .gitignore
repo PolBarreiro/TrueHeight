@@ -1,0 +1,41 @@
+# ---- Build output ----
+build/
+out/
+bin/
+obj/
+cmake-build-*/
+*.o
+*.obj
+*.exp
+*.pdb
+*.ilk
+*.idb
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.vcxproj*
+*.sln
+
+# ---- Distribution artifacts ----
+dist/
+packaging/**/*.zip
+
+# ---- Local user config ----
+# config.ini is shipped as a template; a user's local edits should not be
+# committed. Uncomment the next line if you keep tweaking it locally.
+# config.ini
+
+# ---- Editors / OS ----
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+desktop.ini
+Desktop.ini
+*~
+
+# ---- Superseded root assets (now live in res/ and docs/images/) ----
+ICONO VR.ico
+virtual-reality.png
