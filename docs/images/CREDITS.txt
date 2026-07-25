@@ -1,0 +1,14 @@
+Image credits
+=============
+
+trueheight-logo.png / res/icon.ico
+  Source: <fill in>            e.g. Flaticon / Freepik / own work
+  Author: <fill in>
+  License / required attribution: <fill in>
+
+IMPORTANT: if this icon came from Flaticon, Freepik, Icons8 or a similar
+stock-icon site, the free tier almost always requires visible attribution and
+forbids commercial use. That matters twice over here:
+  * Nexus Mods requires that you own or are licensed for everything you upload.
+  * A paid Steam release needs a commercial license for the icon.
+Replace the icon or buy the license before the Steam release.
