@@ -4,6 +4,32 @@ All notable changes to TrueHeight are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Native Windows settings window and notification-area controls.
+- Unit tests for deadzone, smoothing, speed limiting, and offset clamping.
+- `--no-vr` mode for safe UI smoke tests.
+- Reproducible MSVC release and Steam-depot preparation workflow.
+- Original project-owned TrueHeight brand mark and Windows icon.
+
+### Changed
+- Configuration is stored per user under `%APPDATA%\TrueHeight` and is seeded
+  from the default file beside the executable on first launch.
+- SteamVR changes use only the temporary working-set preview and are never
+  committed to the user's live Room Setup calibration.
+- F9 and **Restore real floor** now pause the lock after restoring.
+- Clean exit always attempts to restore the calibrated floor.
+- SteamVR auto-start registration was removed because that API only supports
+  dashboard overlays; `--unregister` remains for legacy cleanup.
+- Shared worker/UI state now uses atomics instead of data-racy `volatile` values.
+
+### Fixed
+- Headset-presence detection now accepts SteamVR's interaction-timeout state and
+  does not block headsets without a proximity sensor.
+- Standing-origin resets and Room Setup changes rebase the temporary offset.
+- Version metadata and application version are consistently `1.0.0`.
+
 ## [0.1.0] — 2026-07-25
 
 First public release.
@@ -30,4 +56,4 @@ First public release.
 - The correction direction was derived analytically rather than measured on
   hardware. If the floor runs away instead of locking, set `invert=true`.
 
-[0.1.0]: https://github.com/PolBarreiro/TrueHeight/releases/tag/v0.1.0
+[0.1.0]: https://github.com/PolBarreiro/TrueHeight-SteamVR/releases/tag/v0.1.0
