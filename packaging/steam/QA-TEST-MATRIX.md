@@ -16,9 +16,9 @@ F9 and begin with a clear seated play area.
 | D1 | Launch TrueHeight.exe --no-vr with SteamVR closed. | Settings window opens, says diagnostic mode, and does not start SteamVR. | |
 | D2 | Close the window with X. | Window hides; tray icon remains and app continues. | |
 | D3 | Open Settings from the tray, then choose Quit. | Window returns; Quit ends the process and removes the tray icon. | |
-| C1 | Delete only the test user's %APPDATA%\TrueHeight\config.ini, then launch. | A writable config is created from the shipped defaults. | |
-| C2 | Change height and smoothing, choose Apply & Save, quit, and relaunch. | Values persist after restart. | |
-| C3 | Replace the install-folder config with different values and relaunch. | Existing AppData values remain unchanged. | |
+| C1 | Delete only the test user's %APPDATA%\TrueHeight\config.ini, then launch. | A writable config is created from the shipped defaults. | PASS 2026-11-30 on scanned CI executable `8dc8680…3a1a7`, normal AppData path; details in docs/WORK-STATUS.md (default AppData coverage). |
+| C2 | Change height and smoothing, choose Apply & Save, quit, and relaunch. | Values persist after restart. | PASS 2026-11-30 on scanned CI executable `8dc8680…3a1a7`, normal AppData path; details in docs/WORK-STATUS.md (default AppData coverage). |
+| C3 | Replace the install-folder config with different values and relaunch. | Existing AppData values remain unchanged. | PASS 2026-11-30 on scanned CI executable `8dc8680…3a1a7`, normal AppData path; details in docs/WORK-STATUS.md (default AppData coverage). |
 | V1 | Start SteamVR with tracking active, then launch TrueHeight. | Status changes to connected; SteamVR was not restarted. | |
 | V2 | While seated, set the target 20 cm above the current reported height. | Offset converges smoothly in the correct direction without runaway movement. | |
 | V3 | Use the large STOP/START button while locked, then repeat with F8. | The button and F8 both freeze/resume correction, and the button label always shows the next action. | |
