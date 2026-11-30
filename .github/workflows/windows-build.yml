@@ -1,0 +1,24 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build, test, and package
+        shell: pwsh
+        run: ./scripts/prepare-steam-build.ps1
+
+      - name: Upload unsigned test build
+        uses: actions/upload-artifact@v7
+        with:
+          name: TrueHeight-unsigned-win64
+          if-no-files-found: error
+          path: |
+            dist/TrueHeight-1.0.0-win64.zip
+            packaging/steam/checksums.sha256

@@ -1,153 +1,153 @@
 <div align="center">
 
-<img src="docs/images/trueheight-logo.png" width="120" alt="TrueHeight">
+<img src="docs/images/trueheight-logo-v2.png" width="140" alt="TrueHeight">
 
 # TrueHeight
 
-**Automatic SteamVR floor-height lock.**
-Keeps your headset at a fixed height above the play-area floor — sit, slouch, lie down, it doesn't matter: the floor follows you.
+**Automatic height stabilization for SteamVR.**
 
-[![Release](https://img.shields.io/github/v/release/PolBarreiro/TrueHeight?label=release)](https://github.com/PolBarreiro/TrueHeight/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/PolBarreiro/TrueHeight/total)](https://github.com/PolBarreiro/TrueHeight/releases)
+TrueHeight adjusts SteamVR's temporary standing-space offset so your headset
+stays near a chosen height while you sit, recline, or change posture.
+
+[![Release](https://img.shields.io/github/v/release/PolBarreiro/TrueHeight-SteamVR?label=release)](https://github.com/PolBarreiro/TrueHeight-SteamVR/releases/latest)
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/license-CC%20BY--NC--ND%204.0-lightgrey)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SteamVR-blue)](#requirements)
 
-[Download](https://github.com/PolBarreiro/TrueHeight/releases/latest) ·
-[Quick start](#quick-start) ·
-[Config](#config-configini) ·
-[Fallout 4 VR + FRIK](#fallout-4-vr--frik-notes) ·
-[FAQ](#faq)
-
 </div>
-
----
 
 ## What it does
 
-TrueHeight works at the **SteamVR chaperone level**: it continuously offsets the vertical origin of the standing tracking universe — the same mechanism OVR Advanced Settings uses for its manual Space Offset, but here it's an automatic closed loop.
+TrueHeight runs as a small Windows tray utility. It reads the headset pose from
+SteamVR and applies a temporary standing-space preview offset. It does not
+inject code into games or permanently commit changes to Room Setup.
 
-That means:
-
-- Works with **every** SteamVR game, including Fallout 4 VR with FRIK
-- Works with **any** headset that connects to SteamVR — Quest via Link / Virtual Desktop / ALVR, Index, Vive, Pico, Bigscreen Beyond…
-- **No game mods, no injected DLLs, nothing anti-cheat-relevant**
-- Nothing is written to any game folder; uninstalling is deleting a folder
-
-The typical use case: you want to play standing-height VR while actually sitting, lying down, or in a wheelchair — without recalibrating anything, ever.
+It is designed to be game-independent and useful for seated players, wheelchair
+users, and anyone who wants a stable in-game standing height. Compatibility can
+still vary with the headset runtime and with software that also moves the play
+space.
 
 ## Requirements
 
 | | |
 |---|---|
-| OS | Windows 10 / 11, 64-bit |
-| Runtime | SteamVR (any headset it supports) |
-| Install size | ~2 MB |
-| Admin rights | Not required |
+| OS | Windows 10 or 11, 64-bit |
+| Runtime | SteamVR and a SteamVR-compatible headset |
+| Install size | Under 10 MB |
+| Administrator rights | Not required |
 
 ## Quick start
 
-1. Download the latest ZIP from [Releases](https://github.com/PolBarreiro/TrueHeight/releases/latest) and extract it anywhere (Desktop is fine — **not** inside a game folder).
-2. Start SteamVR. Running `TrueHeight.exe` will also start it if it isn't running.
-3. Run `TrueHeight.exe`. A console window shows live status: current height, applied floor offset, lock state.
-4. Put the headset on. Within ~1–2 s your viewpoint glides to the target height and stays there.
-5. Close the window or press <kbd>Ctrl</kbd>+<kbd>C</kbd> to quit — the real calibrated floor is restored automatically.
+1. Start SteamVR and make sure headset tracking is active.
+2. Start `TrueHeight.exe`. The settings window can be closed; TrueHeight keeps
+   running from the notification area.
+3. Set **Target height** to your normal standing eye height and choose
+   **Apply & Save**.
+4. Put on the headset and enable the height lock.
+5. To stop and restore the calibrated floor, press <kbd>F9</kbd> or choose
+   **Restore real floor**. Restore also pauses the lock so it stays restored.
 
-A `config.ini` sits next to the exe; edit it and press <kbd>F7</kbd> in-game to reload without restarting.
-
-### Auto-start with SteamVR
-
-```
-TrueHeight.exe --register
-```
-
-Registers `trueheight.vrmanifest` with SteamVR so TrueHeight launches automatically every session. `--unregister` removes it.
+TrueHeight never starts SteamVR itself. When installed from Steam, launch
+TrueHeight from your Steam Library before starting the VR title.
 
 ## Hotkeys
 
-Global — they work while a game has focus.
+The hotkeys are global and work while a game has focus.
 
 | Key | Action |
 |-----|--------|
-| <kbd>F7</kbd> | Reload `config.ini` (change target height without restarting) |
-| <kbd>F8</kbd> | Pause / resume the lock |
-| <kbd>F9</kbd> | Restore the real calibrated floor immediately |
+| <kbd>F7</kbd> | Reload the saved configuration |
+| <kbd>F8</kbd> | Pause or resume the height lock |
+| <kbd>F9</kbd> | Restore the calibrated floor and pause the lock |
 
-## Config (`config.ini`)
+The large button at the bottom of the settings window performs the same
+start/stop action as <kbd>F8</kbd>. The lock starts enabled by default.
 
-| Key | Shipped value | Meaning |
-|-----|---------------|---------|
-| `target_height_cm` | `188` | Desired headset height above the play-area floor. **Set this to your own standing eye height.** |
-| `smoothing_time_ms` | `300` | Correction speed. 150–300 = tight lock (cancels head bob too). 800–1500 = gentle, only fixes slow drift/posture while walking bob stays natural |
-| `deadzone_cm` | `15` | Height errors smaller than this are ignored. Large values = the lock only kicks in after a big posture change; lower it (1.5–3) if you want a tight hold |
-| `max_speed_m_s` | `1.0` | Vertical correction speed limit (comfort) |
-| `update_hz` | `60` | Control-loop rate |
-| `max_offset_m` | `3.0` | Safety clamp on the total applied offset |
-| `only_when_worn` | `true` | Freeze when the proximity sensor says the HMD is off your head (prevents the floor flying away while the headset sits on a desk) |
-| `start_enabled` | `true` | Start with the lock already active |
-| `restore_on_exit` | `true` | Put the real floor back on exit |
-| `invert` | `false` | **Only** set true if the floor visibly runs away instead of locking (height diverges). The correction direction was derived analytically, not measured on hardware — this is the one-flag fix if a runtime fork has the axis flipped |
+## Configuration
 
-## Fallout 4 VR + FRIK notes
+The settings window covers the common options. The full configuration is saved
+per Windows user at:
 
-- Start TrueHeight **first**, put the headset on, let it lock, **then** calibrate FRIK once. FRIK then reads a constant height forever after — body scale never drifts again, seated or standing.
-- Physical crouching no longer does anything in-game (the floor follows you) — use the controller crouch bind instead.
-- Don't run OVR Advanced Settings features that also move the play space (Space Offset / Motion / Height Toggle) at the same time; they'd fight this loop. Everything else in OVRAS is fine.
-
-## FAQ
-
-**Is this a cheat / can it get me banned?**
-No. It only moves the SteamVR play-space origin, exactly like the standard Space Offset setting. Nothing is injected into any game process.
-
-**Does it modify my Room Setup?**
-It offsets the standing universe at runtime and puts it back on exit. Offsets don't survive a SteamVR restart, and Room Setup always resets everything.
-
-**Does it work in \<game\>?**
-It works everywhere SteamVR does, because the game never knows anything happened.
-
-**The chaperone grid flashes.**
-Normal during large corrections, e.g. the initial lock-on while seated.
-
-**Something feels off while standing/walking.**
-Locking height means the world moves with your head vertically. Most people find it fine seated; if you feel it standing, raise `smoothing_time_ms` and/or `deadzone_cm`.
-
-**The floor is stuck in a weird place after a crash.**
-Press <kbd>F9</kbd>, or just restart SteamVR.
-
-## Building from source
-
-Everything needed is included — `openvr/` contains the header, import lib and DLL from Valve's OpenVR SDK (BSD-3, see [`LICENSE-OpenVR.txt`](LICENSE-OpenVR.txt)).
-
-**Visual Studio**
-
-```
-cmake -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
+```text
+%APPDATA%\TrueHeight\config.ini
 ```
 
-**MinGW-w64** (how the shipped v0.1.0 binary was built)
+Diagnostic events are written beside it in `TrueHeight.log`; the log contains
+runtime status and settings values, not headset serial numbers or telemetry.
 
+On first launch, TrueHeight uses the `config.ini` shipped beside the executable
+as its template. A Steam update therefore cannot overwrite personal settings.
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `target_height_cm` | `190` | Desired headset height above the play-area floor. Set this to your own standing eye height. |
+| `smoothing_time_ms` | `800` | How gently the offset catches up. Lower values feel tighter. |
+| `deadzone_cm` | `8` | Height error ignored before correction begins. |
+| `max_speed_m_s` | `2.0` | Comfort limit for vertical correction speed. |
+| `update_hz` | `60` | Control-loop rate. |
+| `max_offset_m` | `3.0` | Safety clamp on total temporary offset. |
+| `only_when_worn` | `true` | Pause adjustment when a supported proximity sensor reports that the headset is off. |
+| `start_enabled` | `true` | Enable the lock on launch. |
+| `invert` | `false` | Emergency compatibility switch if a runtime reports the vertical axis in the opposite direction. |
+
+The legacy `restore_on_exit` key is accepted for compatibility, but current
+versions always attempt to restore the calibrated floor on a clean exit.
+
+## Safety and compatibility
+
+- TrueHeight uses SteamVR's temporary working-set preview; it does not commit a
+  new permanent chaperone calibration.
+- Do not use OVR Advanced Settings Space Offset, Motion, Height Toggle, or
+  another play-space mover at the same time. The tools would fight over the
+  same SteamVR state.
+- Height stabilization intentionally cancels physical vertical movement. Use
+  the game's crouch input to make the player crouch. You may also crouch
+  physically if that feels natural, but the button still has to be pressed
+  because TrueHeight is maintaining the headset height.
+- A process or PC crash can prevent cleanup code from running. Restarting
+  TrueHeight reverts any leftover working preview before beginning; restarting
+  SteamVR also clears the session.
+- Test the direction while seated and ready to press <kbd>F9</kbd>. If the floor
+  visibly runs away rather than converging, press <kbd>F9</kbd>, enable
+  `invert=true`, and report the headset/runtime combination.
+
+## Building and testing
+
+The supported release toolchain is Visual Studio Build Tools 2022 and CMake:
+
+```powershell
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release --parallel
+ctest --test-dir build -C Release --output-on-failure
 ```
-x86_64-w64-mingw32-g++ -O2 -std=c++17 src/main.cpp -Iopenvr/headers \
-  -o TrueHeight.exe openvr/bin/win64/openvr_api.dll -luser32 -lwinmm \
-  -static -static-libgcc -static-libstdc++
-```
 
-> **Note on the source tree.** `src/main.cpp` is the in-progress **v1.0** rework (system-tray icon + settings window). The binary published as v0.1.0 is the earlier console build. `res/resource.h` and `res/trueheight.rc` are provided for that v1.0 build and have not been compile-verified yet.
+Valve's OpenVR header, import library, runtime DLL, and BSD-3-Clause notice are
+included in the repository. Release builds link the Microsoft C++ runtime
+statically; `openvr_api.dll` must remain beside `TrueHeight.exe`.
 
-## Also available on
+Run `scripts/prepare-steam-build.ps1` to compile, test, refresh the Steam depot
+folder, and write SHA-256 checksums. Use `TrueHeight.exe --no-vr` for a safe UI
+smoke test that does not connect to SteamVR. Automated smoke tests may set the
+`TRUEHEIGHT_CONFIG_DIR` environment variable to keep test settings isolated.
 
-- **Nexus Mods** — Fallout 4 VR › Utilities
-- **Steam** — planned
+## Updates and forks
+
+Official updates are published through Steam and
+[GitHub Releases](https://github.com/PolBarreiro/TrueHeight-SteamVR/releases).
+Users who clone the repository can receive new official commits with
+`git pull`. The CC BY-NC-ND license permits private modifications but does not
+permit publishing modified builds or derivative forks.
 
 ## License
 
-TrueHeight is licensed **[CC BY-NC-ND 4.0](LICENSE)** — free to download, use and share with credit; **no commercial use and no redistribution of modified versions**. Private modifications for your own use are fine.
+The public GitHub/Nexus edition is licensed under
+[CC BY-NC-ND 4.0](LICENSE). The copyright holder may distribute commercial
+builds, including the Steam edition, under separate terms.
 
-Bundled `openvr_api.dll` / `openvr.h` / `openvr_api.lib` are © 2015 Valve Corporation, BSD 3-Clause — see [`NOTICE.md`](NOTICE.md).
-
-The author retains full copyright and may release TrueHeight commercially under separate terms.
+Bundled OpenVR files are Copyright (c) 2015 Valve Corporation and licensed
+under BSD 3-Clause; see [LICENSE-OpenVR.txt](LICENSE-OpenVR.txt) and
+[NOTICE.md](NOTICE.md).
 
 ## Credits
 
-Made by [Pol Barreiro Font](https://github.com/PolBarreiro).
-Built on Valve's [OpenVR SDK](https://github.com/ValveSoftware/openvr).
+Created by [Pol Barreiro Font](https://github.com/PolBarreiro). Built with
+Valve's [OpenVR SDK](https://github.com/ValveSoftware/openvr).
