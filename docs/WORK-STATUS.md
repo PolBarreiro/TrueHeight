@@ -65,3 +65,16 @@ Next work: use the retained exact CI package for desktop and real-headset QA, re
 - No application source changed, no rebuild needed, no headset/VR tests performed, and no release/merge/upload made.
 
 Next executable work: complete visual tray D2/D3 checks and unoverridden AppData path coverage where safe; investigate the local parallel packaging stall in an isolated checkout. Real-headset QA remains required before release, along with Steamworks setup, screenshots and the signing decision. Do not mark the full QA matrix or final release checklist passed from these desktop checks.
+
+## 2026-11-30: local parallel packaging investigation
+
+- Fetched both remotes and reviewed the README/checklist against the public SteamVR main branch: those files have no differences. PR #2 remains open; no owner or hardware QA evidence was added.
+- Created a detached worktree at `qa-ci-15348603833/packaging-worktree-20261130`, starting at `f0e14cfa60621d1f4b9b8392788c7eb02c7fb1bb`. Original local checkout, workflow edit, existing depot and scanned CI package were preserved.
+- Ran the unchanged `scripts/prepare-steam-build.ps1` in this clean worktree using Windows PowerShell, with execution policy scoped to the child process. MSVC 19.44.35228.0 / MSBuild 17.14.51 configured and built the x64 Release targets with the script's default parallel build. CTest passed 1/1. Packaging completed and wrote the six-file content directory, checksums and ZIP.
+- Independently unpacked that ZIP and checked exactly six root files, no extra entries/directories. Recomputed all six hashes for both the content directory and unpacked ZIP; all matched the newly generated manifest. Verification command exited 0; git diff --check passed.
+- New diagnostic local executable SHA-256: `c7054f3c8907acdecf39baf5ae7fb174ed174a7bcdd97ca061d07c11ea2d2744`. ZIP SHA-256: `95e82c6d0f7e3a8bbbd6dc4152003616b17bd8ab47f87fb5e85245581888b23f`. This is a different binary from the scanned/desktop-tested CI executable; its antivirus and UI/hardware QA are not inherited. The CI package remains the existing QA reference.
+- Logs retained in `qa-ci-15348603833/PACKAGING-STDOUT.txt` and `PACKAGING-STDERR.txt`; isolated build, package and unpacked verification files remain in the detached worktree.
+- The earlier local parallel stall was not reproduced in a clean worktree. Root cause in the older build tree is not established; no speculative MSBuild/script change was made. Local end-to-end packaging is now verified for this clean checkout.
+- Rechecked remote heads before recording: TrueHeight/public-main `f0e14cfa60621d1f4b9b8392788c7eb02c7fb1bb`, TrueHeight/main `a49769aad0540c5d24f451894c5fd9aca40b87a3`, TrueHeight-SteamVR/main `1bc0900c266f0e5025a345a1b0a08cf2e3581971`. No source changes, remote force pushes, merge, upload or release.
+
+Next work: complete visual tray checks and safe default-AppData path coverage on the retained CI QA package. Real-headset tests still require observed results for correction direction, restore, tracking, restart and origin changes. The clean-worktree packaging success supersedes the blanket local packaging blocker, but does not certify the final release or resolve Steamworks/signing decisions.
