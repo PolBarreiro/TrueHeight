@@ -1,5 +1,18 @@
 # TrueHeight work status
 
+## Current handoff (2026-11-30)
+
+This summary supersedes the historical blockers below; dated entries remain as evidence.
+
+- PR #2 is open and mergeable; no merge or release has been performed.
+- Windows host AcerN15 and GitHub remote access are available. Preserve the original checkout at 1bc0900, its workflow edit and qa-ci-15348603833 directory; do not push that stale branch over origin/public-main.
+- Clean-worktree parallel packaging passed with CTest 1/1 (see local packaging investigation). The original stall was not reproduced; its cause remains unknown.
+- CI reference executable 8dc86801441267c35e525969e34b94cc080972e07bbc3e7d1b2349b4b563a1a7 passed the recorded Defender scan and desktop D1/C1/C2/C3 checks, including normal AppData configuration coverage.
+- The separate local executable c7054f3c8907acdecf39baf5ae7fb174ed174a7bcdd97ca061d07c11ea2d2744 also passed Defender scan (exit 0, signatures 1.463.531.0), as recorded in PR comment 7276364529. It does not inherit CI-package UI or hardware QA.
+- Next evidence required: visual tray D2/D3 observations and real-headset QA on the retained CI package. Available remote process/filesystem tools have not supplied those observations. Do not repeat completed configuration or antivirus checks as a substitute.
+- Steamworks owner setup/AppID/DepotID, signing decision, truthful store screenshots and release approval remain pending. No hardware test is marked passed.
+- Remote heads checked before this documentation update: TrueHeight/public-main 4994d334d91a653e327162983b226bb9453b01c4; TrueHeight/main a49769aad0540c5d24f451894c5fd9aca40b87a3; TrueHeight-SteamVR/main 1bc0900c266f0e5025a345a1b0a08cf2e3581971. Public README and Steam checklist reviewed; no product source or package changed.
+
 ## 2026-11-30
 
 Current review: https://github.com/PolBarreiro/TrueHeight/pull/2 (public-main).
