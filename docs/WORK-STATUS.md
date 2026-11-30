@@ -50,3 +50,18 @@ Next executable work: on an available Windows host, scan this exact unpacked CI 
 - No application code changed, so no rebuild was needed for this scan. Existing successful CTest/CI evidence above remains the build evidence. No headset test, Steam upload, public release, or PR merge was performed.
 
 Next work: use the retained exact CI package for desktop and real-headset QA, recording observations in the matrix. The local parallel-build investigation remains pending. Hardware direction, F9/exit/SteamVR restart/headset-off/origin reset and game tests remain unverified; Steamworks identifiers, screenshots and signing decision remain pending. Earlier Windows/network/Defender availability blockers are superseded by this successful access and scan.
+
+## 2026-11-30: isolated desktop QA of the same CI executable
+
+- Ran desktop checks on AcerN15 using a copy of the scanned CI package, executable SHA-256 `8dc86801441267c35e525969e34b94cc080972e07bbc3e7d1b2349b4b563a1a7`. Original scanned content remains unchanged.
+- Isolated installation/test settings at `qa-ci-15348603833/desktop-20261130-160904`, with `TRUEHEIGHT_CONFIG_DIR` pointing to its user-config subdirectory. Did not delete or edit the owner's AppData settings or existing depot.
+- D1 PASS: settings window created; status read via WM_GETTEXT is "SteamVR: diagnostic mode (not connected)". No vrserver process before, during checkpoint checks, or after the run.
+- C1 PASS with configuration-directory override: fresh writable config created and all ten shipped settings matched semantically (numeric formatting is normalized by SaveConfig).
+- C2 PASS: set height to 185 cm and smoothing to 650 ms through edit controls, invoked Apply & Save, checked disk values, quit, relaunched and read both values from the controls.
+- C3 PASS in isolated installation: changed only its shipped target-height template to 200 cm, relaunched, verified personal target remained 185 cm and existing personal config hash did not change.
+- D2 partial: WM_CLOSE hides settings and process remains alive. D3 partial: Settings command restores visibility; Quit command exits with code 0 on all three successful-run launches. These checks sent Win32 messages directly, so notification icon presence, actual tray-menu interaction/removal and mouse-driven close are not claimed verified.
+- Harness completed with exit 0. Script retained locally at `qa-ci-15348603833/desktop-qa.ps1` (SHA-256 `779fbad61ef20f578f888488e979a22f88cafdfb3a3e8bb997245c72ccbee45c`); final output at `qa-ci-15348603833/DESKTOP-RESULT.txt`. Prior failed harness attempts are retained separately: assertions initially compared raw normalized config text, parsed decimals using host locale, and used cross-process control-text APIs incorrectly; these were harness corrections, not application changes. Final run used invariant numeric comparison and WM_SETTEXT/WM_GETTEXT.
+- Rechecked remotes before publishing: TrueHeight/public-main `e0c766f7a56bbb7e73a7e511c0dc6945c710272b`, TrueHeight/main `a49769aad0540c5d24f451894c5fd9aca40b87a3`, TrueHeight-SteamVR/main `1bc0900c266f0e5025a345a1b0a08cf2e3581971`. Existing local workflow edit retained and still matches origin/public-main; git diff --check passed.
+- No application source changed, no rebuild needed, no headset/VR tests performed, and no release/merge/upload made.
+
+Next executable work: complete visual tray D2/D3 checks and unoverridden AppData path coverage where safe; investigate the local parallel packaging stall in an isolated checkout. Real-headset QA remains required before release, along with Steamworks setup, screenshots and the signing decision. Do not mark the full QA matrix or final release checklist passed from these desktop checks.
