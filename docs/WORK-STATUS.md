@@ -78,3 +78,16 @@ Next executable work: complete visual tray D2/D3 checks and unoverridden AppData
 - Rechecked remote heads before recording: TrueHeight/public-main `f0e14cfa60621d1f4b9b8392788c7eb02c7fb1bb`, TrueHeight/main `a49769aad0540c5d24f451894c5fd9aca40b87a3`, TrueHeight-SteamVR/main `1bc0900c266f0e5025a345a1b0a08cf2e3581971`. No source changes, remote force pushes, merge, upload or release.
 
 Next work: complete visual tray checks and safe default-AppData path coverage on the retained CI QA package. Real-headset tests still require observed results for correction direction, restore, tracking, restart and origin changes. The clean-worktree packaging success supersedes the blanket local packaging blocker, but does not certify the final release or resolve Steamworks/signing decisions.
+
+## 2026-11-30: default AppData configuration coverage
+
+- Continued with the same scanned CI executable SHA-256 `8dc86801441267c35e525969e34b94cc080972e07bbc3e7d1b2349b4b563a1a7`; no application source or build changes.
+- Before launch, confirmed no TrueHeight/vrserver process and that the actual Windows ApplicationData/TrueHeight directory did not exist. Removed TRUEHEIGHT_CONFIG_DIR only from the test child process; the app used its normal SHGetFolderPath AppData path.
+- C1/C2/C3 passed using this normal path: all ten seeded defaults matched semantically; Apply & Save persisted 185 cm / 650 ms across process restart; changing the isolated install template to 200 cm left personal values and their config hash unchanged.
+- Diagnostic mode remained active and vrserver absent at the checkpoints. All three launches quit with exit 0. Win32 message-based hide/show checks also passed; visual tray D2/D3 coverage remains partial.
+- After clean exit, moved only the newly created AppData/TrueHeight directory to `qa-ci-15348603833/desktop-20261130-180358/default-appdata-evidence`. Confirmed the default directory was absent again, matching its pre-test state. Existing user files were not deleted or overwritten.
+- Script retained at `qa-ci-15348603833/default-appdata-qa.ps1`, SHA-256 `27cef15664ca00205437242946c8206fc9b2ac30b59a268685a65613f0523437`; successful output at `qa-ci-15348603833/DEFAULT-APPDATA-RESULT.txt`. Harness exit 0.
+- Fetched both remotes; README and Steam checklist remain identical across public/main and origin/public-main. Before recording, remote heads were TrueHeight/public-main `6512ddde74bde96c63a3ee64d37642b1324c2e76`, TrueHeight/main `a49769aad0540c5d24f451894c5fd9aca40b87a3`, TrueHeight-SteamVR/main `1bc0900c266f0e5025a345a1b0a08cf2e3581971`. Original workflow edit and all local QA files retained; git diff --check passed.
+- No visor/VR behavior tests, Steam upload, merge or release. The available remote filesystem/process tools do not provide a direct visual desktop control surface; tray rendering/menu interaction must still be observed.
+
+Next work: record visual tray D2/D3 observations and complete real-headset QA against the exact retained CI package. Configuration path coverage is now complete for C1/C2/C3; this does not constitute Steam update/reinstall coverage or hardware QA.
