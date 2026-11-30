@@ -37,3 +37,16 @@ Use the verified CI artifact below for the final Windows Defender scan and hardw
 - This follow-up has a Linux workspace; the owner's Windows environment is unavailable. Existing Windows working files were not accessed or changed. Do not treat the earlier local build hang as a CI failure: the unchanged parallel packaging script succeeded on the Windows GitHub runner.
 
 Next executable work: on an available Windows host, scan this exact unpacked CI package and perform the QA matrix against its recorded hash; retain the signing decision and owner Steamworks actions as pending. If a new package is built or signed, regenerate and record its hashes and repeat the required checks.
+
+## 2026-11-30: Windows Defender scan of the verified CI package
+
+- Windows host AcerN15 is available again. Used the existing project at `C:\Steam C\steamapps\common\TrueHeight`.
+- Fetched both remotes, then rechecked remote heads immediately before recording progress: TrueHeight/public-main `e94dccf9b96ceef76566db0800a5e6378939236f`, TrueHeight/main `a49769aad0540c5d24f451894c5fd9aca40b87a3`, TrueHeight-SteamVR/main `1bc0900c266f0e5025a345a1b0a08cf2e3581971`.
+- Preserved the local public-main checkout and its uncommitted workflow edit. The workflow has no diff against origin/public-main; no reset, checkout, merge, or push was performed from the older local branch.
+- Downloaded CI artifact 15348603833 to `qa-ci-15348603833/artifact.zip` inside the local project and confirmed outer SHA-256 `c4c516d80b68285150dbe6726e440991fa150709643fabd0b497b2f57ce6f0bc`. Extracted the release into `qa-ci-15348603833/content`, keeping existing depot/build files untouched.
+- Recomputed all six content hashes against the bundled checksum manifest: all match. TrueHeight.exe SHA-256 before and after scanning: `8dc86801441267c35e525969e34b94cc080972e07bbc3e7d1b2349b4b563a1a7`.
+- Ran Microsoft's installed `MpCmdRun.exe -Scan -ScanType 3 -File <exact extracted content directory> -DisableRemediation`. Output: "Scan finished." and "found no threats."; exit code 0. Antivirus and real-time protection were enabled; signature version `1.463.531.0`. QA matrix S1 passes for this exact CI package with these signatures; any rebuilt or signed package must be scanned again.
+- Authenticode check: TrueHeight.exe `NotSigned`; openvr_api.dll `Valid`. This confirms the signing state, not owner approval of an unsigned release.
+- No application code changed, so no rebuild was needed for this scan. Existing successful CTest/CI evidence above remains the build evidence. No headset test, Steam upload, public release, or PR merge was performed.
+
+Next work: use the retained exact CI package for desktop and real-headset QA, recording observations in the matrix. The local parallel-build investigation remains pending. Hardware direction, F9/exit/SteamVR restart/headset-off/origin reset and game tests remain unverified; Steamworks identifiers, screenshots and signing decision remain pending. Earlier Windows/network/Defender availability blockers are superseded by this successful access and scan.
